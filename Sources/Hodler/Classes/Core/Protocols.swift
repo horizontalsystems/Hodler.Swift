@@ -6,9 +6,9 @@ public protocol IHodlerAddressConverter {
 }
 
 public protocol IHodlerPublicKeyStorage {
-    func publicKey(hashP2pkh hash: Data) -> PublicKey?
+    func publicKey(hashP2pkh hash: Data) throws -> PublicKey?
 }
 
 public protocol IHodlerBlockMedianTimeHelper {
-    var medianTimePast: Int? { get }
+    var medianTimePast: Int? { get throws }
 }

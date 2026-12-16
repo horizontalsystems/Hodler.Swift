@@ -8,6 +8,8 @@ public enum HodlerPluginError: Error {
     case invalidData
 }
 
+extension HodlerPluginError: IPluginDataError {}
+
 public class HodlerPlugin {
     public enum LockTimeInterval: UInt16, CaseIterable, Codable {
         case hour = 7 //  60 * 60 / 512
@@ -130,14 +132,14 @@ extension HodlerPlugin: IPlugin {
             addressString: addressConverter.convert(lockingScriptPayload: publicKeyHash, type: .p2pkh).stringValue
         ).toString()
 
-        if let publicKey = publicKeyStorage.publicKey(hashP2pkh: publicKeyHash) {
+        if let publicKey = try publicKeyStorage.publicKey(hashP2pkh: publicKeyHash) {
             output.redeemScript = redeemScript
             output.set(publicKey: publicKey)
         }
     }
 
     public func isSpendable(unspentOutput: UnspentOutput) throws -> Bool {
-        guard let lastBlockMedianTime = blockMedianTimeHelper.medianTimePast else {
+        guard let lastBlockMedianTime = try blockMedianTimeHelper.medianTimePast else {
             return false
         }
 
