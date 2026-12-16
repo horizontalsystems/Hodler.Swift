@@ -54,7 +54,7 @@ public class HodlerPlugin {
             return nil
         }
 
-        let int16 = lockTimeIntervalData.withUnsafeBytes { $0.baseAddress!.assumingMemoryBound(to: UInt16.self).pointee }
+        let int16 = lockTimeIntervalData.withUnsafeBytes { $0.loadUnaligned(as: UInt16.self) } // the chunk can sit at any offset
         return LockTimeInterval(rawValue: int16)
     }
 
